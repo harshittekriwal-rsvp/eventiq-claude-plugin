@@ -1,0 +1,10 @@
+{
+  "name": "eventiq",
+  "displayName": "EventIQ",
+  "version": "1.0.0",
+  "description": "Check event setup, prepare invitations, follow up on RSVPs and reconcile guest travel and rooming with your EventIQ workspace.",
+  "author": { "name": "EventIQ", "url": "https://www.event-iq.in" },
+  "homepage": "https://www.event-iq.in",
+  "privacyPolicyUrl": "https://www.event-iq.in/privacy-policy",
+  "icon": "./assets/icon.png"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "eventiq",
+  "owner": {
+    "name": "EventIQ"
+  },
+  "metadata": {
+    "description": "Check event setup, prepare invitations, follow up on RSVPs and reconcile guest travel and rooming with your EventIQ workspace."
+  },
+  "plugins": [
+    {
+      "name": "eventiq",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "eventiq": {
+      "type": "http",
+      "url": "https://mcp.event-iq.in/mcp"
+    }
+  }
+}
