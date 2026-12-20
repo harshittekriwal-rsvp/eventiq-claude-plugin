@@ -22,4 +22,4 @@ Resolve one workspace and event with `list_my_workspaces` and `list_my_events`. 
 
 ## Record a correction only when asked
 
-Resolve the guest with `search_guests` and `get_guest`. For explicit corrections, `set_guest_rsvp` applies Yes and Maybe immediately. No and clearing an answer need the user's signed-in EventIQ review followed by `apply_guest_bulk_update` with that previewId. Explain possible automation and travel effects first. Report each actual outcome and keep pending changes separate.
+For a list, use `match_guests` with the supplied names and full numbers. Hold uncertain matches for the organizer. Resolve individual guests with `search_guests` and `get_guest`. For explicit corrections, `set_guest_rsvp` applies Yes and Maybe immediately. No and clearing an answer need the user's signed-in EventIQ review followed by `apply_guest_bulk_update` with that previewId. Explain possible automation and travel effects first. Report each actual outcome and keep pending changes separate.

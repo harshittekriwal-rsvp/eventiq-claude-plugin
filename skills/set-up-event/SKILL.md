@@ -20,7 +20,17 @@ When someone runs setup after installation, explain that they can start with an 
 - Read `get_guest_import_format` for the selected side. Keep source row numbers, original spellings, country codes and leading zeros. Identify unclear headers and separate sides. First Name may hold a full name. Exclude unrelated personal data.
 - Run `preview_guest_import` with headers in column order, blank cells preserved as empty strings, up to 100 rows at a time. Report the actual coverage. For multiple batches, also compare repeated phones across batches. A sample cannot establish that the whole file is clean.
 - Group results into new, existing, shared phone, unfamiliar category and invalid rows. Excel skipping a phone does not update a guest. A family may share one number. Keep individuals separate and clarify conflicting names, party sizes and near matches such as “Famliy”. Offer existing labels without creating one. Recheck corrections.
+- When the organizer explicitly requests adding a list, use `preview_guest_bulk_create` for up to 50 verified new guests on one side. Omit both phone fields for a guest without a number. Keep all requested fields. If a field is unsupported or the tool is unavailable, offer the Dashboard import. Never replace bulk review with a loop of single creates.
+- Show possible name matches, the risk of starting RSVP messages and the signed-in review link. Only the organizer opens and approves it. After approval call `apply_guest_bulk_create` with the same event ID and preview ID. Match returned IDs to input order. On an uncertain outcome, retry only the original approval or check the guest list before proposing another batch.
 - For a workbook, give the organizer the corrected rows and the Dashboard import step. A preview creates nothing. For explicitly requested individual edits, check `search_guests` and, for a full number supplied by the user, `find_guests_by_phone`. Confirm uncertain matches. Use `create_guest` for a verified new guest or `update_guest` for the agreed fields of an existing guest. These changes apply immediately and can trigger automations. Check the receipt and re-read before retrying any uncertain write. Show only masked phone hints.
+
+## Match and categorize existing guests
+
+1. Use `match_guests` for up to 100 supplied names or full numbers per call. Keep the original row numbers. When both fields are available, send both. Ask about unresolved rows and conflicting assignments. Deduplicate guest IDs across batches.
+2. For several destinations, use `preview_guest_bulk_update` once with `categoryGroups`. Each group names an existing category and its guest IDs. Include each guest once, up to 2,000 guests and 100 categories in the same event. Check each side with `get_guest_import_format`. Ask about an unfamiliar label before creating a category.
+3. Show the counts and effect on broadcast eligibility. Call `apply_guest_bulk_update` with the preview ID for one review link. Only the organizer may approve. After approval use that same preview ID and report updates, skips and failures. Never split a review just because the backend processes 50 rows at a time.
+
+For guest type, LOCAL needs no stay, LOCAL_WITH_STAY is local and needs accommodation, OUTSTATION travels from another city and INTERNATIONAL travels from abroad. Ask when unclear. A missing type defaults to OUTSTATION on creation.
 
 ## Remember a choice
 
